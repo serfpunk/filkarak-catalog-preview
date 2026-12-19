@@ -1,0 +1,6 @@
+{
+  "name": "Фил Каракурт — каталог товаров",
+  "description": "Telegram Mini App и бот для заказа персональных цифровых товаров Фила Каракурта через Tribute.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
