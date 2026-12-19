@@ -199,10 +199,6 @@ export async function handleTelegramWebhookUpdate(update: TelegramMessageUpdate)
     await telegramApi(token, 'sendMessage', payload);
     return;
   }
-  if (adminIds.includes(chatId)) {
-    await sendText(token, chatId, 'Чтобы ответить пользователю, ответьте на сообщение бота с его обращением.');
-    return;
-  }
   if (!text) {
     await sendText(token, chatId, 'Пока поддерживаются только текстовые сообщения. Выберите /idea или /support.');
     return;

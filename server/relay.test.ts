@@ -129,3 +129,33 @@ test('one administrator configured is not silently treated as the full team', as
     if (oldAdmins === undefined) delete process.env.SUPPORT_ADMIN_IDS; else process.env.SUPPORT_ADMIN_IDS = oldAdmins;
   }
 });
+
+
+test('an administrator can test as a customer and the other administrator can reply', async () => {
+  const oldFetch = globalThis.fetch;
+  const oldToken = process.env.TELEGRAM_BOT_TOKEN;
+  const oldAdmins = process.env.SUPPORT_ADMIN_IDS;
+  const calls: Array<{ chat_id: string; text: string }> = [];
+  process.env.TELEGRAM_BOT_TOKEN = '9988:fake-token';
+  process.env.SUPPORT_ADMIN_IDS = '111,222';
+  globalThis.fetch = (async (_url: unknown, options?: RequestInit) => {
+    calls.push(JSON.parse(String(options?.body)));
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+  }) as typeof fetch;
+  try {
+    await handleTelegramWebhookUpdate({ message: { chat: { id: 111, type: 'private' }, from: { id: 111 }, text: '/start idea' } });
+    calls.length = 0;
+    await handleTelegramWebhookUpdate({ message: { chat: { id: 111, type: 'private' }, from: { id: 111 }, text: 'Тест услуги за 123 рубля' } });
+    assert.deepEqual(calls.map((c) => c.chat_id).sort(), ['111', '111', '222']);
+    const forwarded = calls.find((c) => c.chat_id === '222')!.text;
+    assert.match(forwarded, /Тест услуги за 123 рубля/);
+    calls.length = 0;
+    await handleTelegramWebhookUpdate({ message: { chat: { id: 222, type: 'private' }, from: { id: 222 }, text: 'Тестовый ответ', reply_to_message: { from: { id: 9988, is_bot: true }, text: forwarded } } });
+    assert.deepEqual(calls.map((c) => c.chat_id), ['111', '222']);
+    assert.match(calls[0].text, /Тестовый ответ/);
+  } finally {
+    globalThis.fetch = oldFetch;
+    if (oldToken === undefined) delete process.env.TELEGRAM_BOT_TOKEN; else process.env.TELEGRAM_BOT_TOKEN = oldToken;
+    if (oldAdmins === undefined) delete process.env.SUPPORT_ADMIN_IDS; else process.env.SUPPORT_ADMIN_IDS = oldAdmins;
+  }
+});
