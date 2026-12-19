@@ -66,6 +66,9 @@ export const CREATOR_PROFILE: CreatorProfile = {
   },
 };
 
+// Ссылка на добровольную поддержку. Можно изменить здесь.
+export const DONATION_URL = 'https://t.me/tribute/app?startapp=g7he';
+
 export const PRODUCTS: ProductItem[] = [
   {
     "id": "personal-sign-test",
@@ -77,7 +80,7 @@ export const PRODUCTS: ProductItem[] = [
     "displayPriceLabel": "100 ₽",
     "priceNote": "Итоговую сумму проверяйте в Tribute",
     "executionTime": "1–2 дня",
-    "tributeUrl": "https://t.me/tribute/app?startapp=pNPF",
+    "tributeUrl": "https://t.me/tribute/app?startapp=pOKE",
     "active": true,
     "resultFormat": "Фотография"
   },
@@ -91,8 +94,8 @@ export const PRODUCTS: ProductItem[] = [
     "displayPriceLabel": "1 100 ₽",
     "priceNote": "",
     "executionTime": "5–7 дней",
-    "tributeUrl": "",
-    "active": false,
+    "tributeUrl": "https://t.me/tribute/app?startapp=pOKL",
+    "active": true,
     "resultFormat": "Фотография"
   },
   {
@@ -105,8 +108,8 @@ export const PRODUCTS: ProductItem[] = [
     "displayPriceLabel": "200 ₽",
     "priceNote": "",
     "executionTime": "1–2 дня",
-    "tributeUrl": "",
-    "active": false,
+    "tributeUrl": "https://t.me/tribute/app?startapp=pOKS",
+    "active": true,
     "resultFormat": "Видеокружок"
   },
   {
@@ -119,8 +122,8 @@ export const PRODUCTS: ProductItem[] = [
     "displayPriceLabel": "650 ₽",
     "priceNote": "",
     "executionTime": "3–4 дня",
-    "tributeUrl": "",
-    "active": false,
+    "tributeUrl": "https://t.me/tribute/app?startapp=pOKU",
+    "active": true,
     "resultFormat": "Видео"
   },
   {
@@ -133,8 +136,8 @@ export const PRODUCTS: ProductItem[] = [
     "displayPriceLabel": "350 ₽",
     "priceNote": "",
     "executionTime": "1–3 дня",
-    "tributeUrl": "",
-    "active": false,
+    "tributeUrl": "https://t.me/tribute/app?startapp=pOKW",
+    "active": true,
     "resultFormat": "Видеокружок"
   }
 ];

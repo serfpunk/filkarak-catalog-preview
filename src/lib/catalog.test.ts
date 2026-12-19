@@ -8,7 +8,7 @@ import {
   isTelegramLink,
   isValidHttpsUrl,
 } from './catalog';
-import { PRODUCTS, type ProductItem } from '../data/products';
+import { DONATION_URL, PRODUCTS, type ProductItem } from '../data/products';
 
 test('isValidHttpsUrl allows only valid https URLs', () => {
   assert.equal(isValidHttpsUrl('https://t.me/tribute/app?startapp=pNPF'), true);
@@ -53,27 +53,30 @@ test('isProductOrderable requires both active=true and valid https tributeUrl', 
   assert.equal(getProductStatusLabel(inactiveWithLink), 'Скоро');
 });
 
-test('default PRODUCTS catalog has real test product orderable and upcoming items disabled', () => {
-  const testProduct = PRODUCTS.find((p) => p.id === 'personal-sign-test');
-  assert.ok(testProduct);
-  assert.equal(isProductOrderable(testProduct), true);
-
-  const upcoming = PRODUCTS.filter((p) => p.id !== 'personal-sign-test');
-  assert.ok(upcoming.length >= 1);
-  for (const item of upcoming) {
-    assert.equal(isProductOrderable(item), false);
+test('catalog has the five confirmed product links and prices', () => {
+  const expected = [
+    ['personal-sign-test', 'pOKE', '100 ₽', '1–2 дня'],
+    ['graffiti-sign', 'pOKL', '1 100 ₽', '5–7 дней'],
+    ['video-circle', 'pOKS', '200 ₽', '1–2 дня'],
+    ['video-tiktok', 'pOKU', '650 ₽', '3–4 дня'],
+    ['congratulations-circle', 'pOKW', '350 ₽', '1–3 дня'],
+  ];
+  assert.equal(PRODUCTS.length, expected.length);
+  for (const [id, code, price, time] of expected) {
+    const item = PRODUCTS.find((p) => p.id === id);
+    assert.ok(item);
+    assert.equal(item.tributeUrl, `https://t.me/tribute/app?startapp=${code}`);
+    assert.equal(item.displayPriceLabel, price);
+    assert.equal(item.executionTime, time);
+    assert.equal(isProductOrderable(item), true);
   }
-
-  assert.equal(filterProducts(PRODUCTS, 'available').length, 1);
-  assert.equal(filterProducts(PRODUCTS, 'all').length, PRODUCTS.length);
+  assert.equal(filterProducts(PRODUCTS, 'available').length, 5);
+  assert.equal(filterProducts(PRODUCTS, 'all').length, 5);
   assert.equal(getCategoryLabel('sign'), 'Сигна');
 });
 
-
-test('catalog contains the agreed prices and only the paper sign is orderable', () => {
-  assert.deepEqual(PRODUCTS.map((p) => p.displayPriceLabel), ['100 ₽', '1 100 ₽', '200 ₽', '650 ₽', '350 ₽']);
-  assert.deepEqual(PRODUCTS.map((p) => p.executionTime), ['1–2 дня', '5–7 дней', '1–2 дня', '3–4 дня', '1–3 дня']);
-  assert.equal(PRODUCTS.filter(isProductOrderable).length, 1);
-  assert.equal(PRODUCTS[0].tributeUrl, 'https://t.me/tribute/app?startapp=pNPF');
-  assert.ok(PRODUCTS.slice(1).every((p) => p.tributeUrl === '' && !p.active));
+test('donation link is separate from product links', () => {
+  assert.equal(DONATION_URL, 'https://t.me/tribute/app?startapp=g7he');
+  assert.equal(isValidHttpsUrl(DONATION_URL), true);
+  assert.equal(PRODUCTS.some((p) => p.tributeUrl === DONATION_URL), false);
 });

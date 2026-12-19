@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowRight, ExternalLink, Info } from 'lucide-react';
-import type { CreatorProfile, ProductItem } from '../data/products';
+import { DONATION_URL, type CreatorProfile, type ProductItem } from '../data/products';
+import { openExternalProductLink } from '../lib/telegram';
 import { getCategoryLabel, isProductOrderable } from '../lib/catalog';
 
 interface HomeViewProps {
@@ -22,6 +23,7 @@ export function HomeView({
 }: HomeViewProps) {
   const [heroImgFailed, setHeroImgFailed] = useState(false);
   const [cardImgFailed, setCardImgFailed] = useState(false);
+  const [donationError, setDonationError] = useState(false);
 
   return (
     <div className="space-y-8 pb-24 md:pb-12">
@@ -159,6 +161,17 @@ export function HomeView({
           </article>
         </section>
       )}
+
+      <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#161A20] p-5 sm:p-6 space-y-3" aria-labelledby="donation-heading">
+        <h2 id="donation-heading" className="text-base font-semibold text-zinc-950 dark:text-zinc-50">Поддержать Фила</h2>
+        <p className="text-sm text-zinc-600 dark:text-zinc-300">Вы можете добровольно поддержать Фила через Tribute.</p>
+        <a href={DONATION_URL} target="_blank" rel="noopener noreferrer"
+          onClick={(event) => { event.preventDefault(); const result = openExternalProductLink(DONATION_URL); setDonationError(!result.ok); }}
+          className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-700 hover:bg-blue-800 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600">
+          Поддержать через Tribute <ExternalLink className="w-4 h-4" aria-hidden="true" />
+        </a>
+        {donationError && <p role="alert" className="text-sm text-red-700 dark:text-red-300">Не удалось открыть ссылку. <a href={DONATION_URL} target="_blank" rel="noopener noreferrer" className="underline">Открыть Tribute</a></p>}
+      </section>
 
       {/* Simple process summary */}
       <section className="rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-[#161A20] p-5 sm:p-6">
