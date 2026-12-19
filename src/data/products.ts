@@ -85,15 +85,15 @@ export const PRODUCTS: ProductItem[] = [
     "id": "graffiti-sign",
     "title": "Сигна в виде граффити",
     "category": "sign",
-    "shortDescription": "Граффити с сигной — полноценная работа на листе А4.",
-    "fullDescription": "Сигна в виде граффити — полноценная работа на листе А4. Порядок получения уточняйте при оформлении.",
+    "shortDescription": "Фотография граффити и сигна с ним.",
+    "fullDescription": "Фотография самого граффити и сигна с этим граффити. Граффити выполняется на листе А4. Порядок получения уточняйте при оформлении.",
     "imageUrl": "/src/assets/images/service_sign_neon_1796570317822.jpg",
     "displayPriceLabel": "1 100 ₽",
     "priceNote": "",
     "executionTime": "5–7 дней",
     "tributeUrl": "",
     "active": false,
-    "resultFormat": "Граффити"
+    "resultFormat": "Фотография"
   },
   {
     "id": "video-circle",
@@ -125,10 +125,10 @@ export const PRODUCTS: ProductItem[] = [
   },
   {
     "id": "congratulations-circle",
-    "title": "Сигна с поздравлением в кружке",
+    "title": "Поздравление в кружке",
     "category": "video",
-    "shortDescription": "Персональная сигна с поздравлением в видеокружке.",
-    "fullDescription": "Фил подготовит персональную сигну с поздравлением в видеокружке. Порядок получения и формат выдачи уточняйте при оформлении.",
+    "shortDescription": "Персональное поздравление от Фила в видеокружке.",
+    "fullDescription": "Фил подготовит персональное поздравление в видеокружке. Порядок получения и формат выдачи уточняйте при оформлении.",
     "imageUrl": "/src/assets/images/service_profile_review_1796570317581.jpg",
     "displayPriceLabel": "350 ₽",
     "priceNote": "",
