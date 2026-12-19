@@ -5,7 +5,6 @@ import {
   filterProducts,
   getCategoryLabel,
   getProductStatusLabel,
-  isProductOrderable,
 } from '../lib/catalog';
 
 interface CatalogViewProps {
@@ -74,7 +73,6 @@ export function CatalogView({ products, onSelectProduct }: CatalogViewProps) {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {visibleProducts.map((product) => {
-            const orderable = isProductOrderable(product);
             const statusLabel = getProductStatusLabel(product);
 
             return (
@@ -126,7 +124,7 @@ export function CatalogView({ products, onSelectProduct }: CatalogViewProps) {
                         </p>
                         {product.priceNote && (
                           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                            Тестовая цена · итог в Tribute
+                            {product.priceNote}
                           </p>
                         )}
                       </>
@@ -137,25 +135,14 @@ export function CatalogView({ products, onSelectProduct }: CatalogViewProps) {
                     )}
                   </div>
 
-                  {orderable ? (
-                    <button
-                      type="button"
-                      onClick={() => onSelectProduct(product)}
-                      aria-label={`Подробнее о товаре ${product.title}`}
-                      className="min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-zinc-900 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                    >
-                      Подробнее
-                    </button>
-                  ) : (
-                    <button
-                      type="button"
-                      disabled
-                      aria-label={`${product.title} — ${statusLabel}`}
-                      className="min-h-[44px] px-4 py-2 text-xs font-semibold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800 rounded-xl cursor-not-allowed whitespace-nowrap shrink-0"
-                    >
-                      {statusLabel}
-                    </button>
-                  )}
+                  <button
+                    type="button"
+                    onClick={() => onSelectProduct(product)}
+                    aria-label={`Подробнее о товаре ${product.title}`}
+                    className="min-h-[44px] px-4 py-2 text-xs font-semibold text-white bg-zinc-900 dark:bg-blue-600 hover:bg-blue-700 dark:hover:bg-blue-500 rounded-xl transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+                  >
+                    Подробнее
+                  </button>
                 </div>
               </article>
             );

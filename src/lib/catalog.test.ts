@@ -68,3 +68,12 @@ test('default PRODUCTS catalog has real test product orderable and upcoming item
   assert.equal(filterProducts(PRODUCTS, 'all').length, PRODUCTS.length);
   assert.equal(getCategoryLabel('sign'), 'Сигна');
 });
+
+
+test('catalog contains the agreed prices and only the paper sign is orderable', () => {
+  assert.deepEqual(PRODUCTS.map((p) => p.displayPriceLabel), ['100 ₽', '1 100 ₽', '200 ₽', '650 ₽', '350 ₽']);
+  assert.deepEqual(PRODUCTS.map((p) => p.executionTime), ['1–2 дня', '5–7 дней', '1–2 дня', '3–4 дня', '1–3 дня']);
+  assert.equal(PRODUCTS.filter(isProductOrderable).length, 1);
+  assert.equal(PRODUCTS[0].tributeUrl, 'https://t.me/tribute/app?startapp=pNPF');
+  assert.ok(PRODUCTS.slice(1).every((p) => p.tributeUrl === '' && !p.active));
+});

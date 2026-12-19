@@ -153,6 +153,9 @@ export function ProductModal({ product, onClose }: ProductModalProps) {
             <p>
               Фил подготовит персональный результат после оформления заказа. Порядок выполнения и получения товара уточняйте в Tribute.
             </p>
+            <p>
+              Указанные сроки ориентировочные: из-за модерации Tribute возможны задержки.
+            </p>
           </div>
 
           {/* Link open error fallback */}

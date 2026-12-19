@@ -4,6 +4,7 @@ export type ResultFormat =
   | 'Фотография'
   | 'Видео'
   | 'Видеокружок'
+  | 'Граффити'
   | 'Цифровой формат';
 
 export interface SupportConfig {
@@ -67,51 +68,73 @@ export const CREATOR_PROFILE: CreatorProfile = {
 
 export const PRODUCTS: ProductItem[] = [
   {
-    id: 'personal-sign-test',
-    title: 'Персональная сигна от Фила Каракурта',
-    category: 'sign',
-    shortDescription:
-      'Персональная фотография, созданная Филом с учётом пожеланий покупателя.',
-    fullDescription:
-      'Персональная фотография, созданная Филом с учётом пожеланий покупателя. После перехода в Tribute проверьте доступные способы оплаты и итоговую сумму заказа.',
-    imageUrl: '/src/assets/images/service_sign_neon_1796570317822.jpg',
-    displayPriceLabel: '100 ₽',
-    priceNote: 'Тестовая цена; актуальную сумму проверяйте в Tribute',
-    executionTime: '',
-    tributeUrl: 'https://t.me/tribute/app?startapp=pNPF',
-    active: true,
-    resultFormat: 'Фотография',
+    "id": "personal-sign-test",
+    "title": "Сигна на бумажке",
+    "category": "sign",
+    "shortDescription": "Персональная фотография Фила с надписью на бумажке.",
+    "fullDescription": "Персональная фотография Фила с надписью на бумажке по вашим пожеланиям.",
+    "imageUrl": "/src/assets/images/service_sign_neon_1796570317822.jpg",
+    "displayPriceLabel": "100 ₽",
+    "priceNote": "Итоговую сумму проверяйте в Tribute",
+    "executionTime": "1–2 дня",
+    "tributeUrl": "https://t.me/tribute/app?startapp=pNPF",
+    "active": true,
+    "resultFormat": "Фотография"
   },
   {
-    id: 'personal-video-soon',
-    title: 'Персональное видео',
-    category: 'video',
-    shortDescription:
-      'Персональное видеообращение от Фила Каракурта. Товар готовится к запуску.',
-    fullDescription:
-      'Персональное видеообращение от Фила Каракурта. Ссылка для заказа, точные условия и стоимость появятся после публикации карточки товара в Tribute.',
-    imageUrl: '/src/assets/images/service_video_greeting_1796570317435.jpg',
-    displayPriceLabel: '',
-    priceNote: '',
-    executionTime: '',
-    tributeUrl: '',
-    active: false,
-    resultFormat: 'Видео',
+    "id": "graffiti-sign",
+    "title": "Сигна в виде граффити",
+    "category": "sign",
+    "shortDescription": "Граффити с сигной — полноценная работа на листе А4.",
+    "fullDescription": "Сигна в виде граффити — полноценная работа на листе А4. Порядок получения уточняйте при оформлении.",
+    "imageUrl": "/src/assets/images/service_sign_neon_1796570317822.jpg",
+    "displayPriceLabel": "1 100 ₽",
+    "priceNote": "",
+    "executionTime": "5–7 дней",
+    "tributeUrl": "",
+    "active": false,
+    "resultFormat": "Граффити"
   },
   {
-    id: 'video-circle-soon',
-    title: 'Видеокружок',
-    category: 'video',
-    shortDescription:
-      'Короткое персональное видеообращение. Формат выдачи и запуск уточняются.',
-    fullDescription:
-      'Короткое персональное видеообращение от Фила. Возможность выдачи именно в виде Telegram-кружка, стоимость и ссылка Tribute будут добавлены после проверки и запуска товара.',
-    imageUrl: '/src/assets/images/service_profile_review_1796570317581.jpg',
-    displayPriceLabel: '',
-    priceNote: '',
-    executionTime: '',
-    tributeUrl: '',
-    active: false,
-    resultFormat: 'Видеокружок',
+    "id": "video-circle",
+    "title": "Сигна в кружке",
+    "category": "video",
+    "shortDescription": "Персональная сигна в видеокружке от Фила.",
+    "fullDescription": "Персональная сигна в видеокружке. Порядок получения и формат выдачи уточняйте при оформлении.",
+    "imageUrl": "/src/assets/images/service_profile_review_1796570317581.jpg",
+    "displayPriceLabel": "200 ₽",
+    "priceNote": "",
+    "executionTime": "1–2 дня",
+    "tributeUrl": "",
+    "active": false,
+    "resultFormat": "Видеокружок"
   },
+  {
+    "id": "video-tiktok",
+    "title": "Сигна на видео + публикация в TikTok",
+    "category": "video",
+    "shortDescription": "Фил отправит вам видео и дополнительно выложит его в своём TikTok.",
+    "fullDescription": "Фил подготовит персональное видео с сигной, отправит его вам и дополнительно опубликует в своём TikTok. Порядок получения уточняйте при оформлении.",
+    "imageUrl": "/src/assets/images/service_video_greeting_1796570317435.jpg",
+    "displayPriceLabel": "650 ₽",
+    "priceNote": "",
+    "executionTime": "3–4 дня",
+    "tributeUrl": "",
+    "active": false,
+    "resultFormat": "Видео"
+  },
+  {
+    "id": "congratulations-circle",
+    "title": "Сигна с поздравлением в кружке",
+    "category": "video",
+    "shortDescription": "Персональная сигна с поздравлением в видеокружке.",
+    "fullDescription": "Фил подготовит персональную сигну с поздравлением в видеокружке. Порядок получения и формат выдачи уточняйте при оформлении.",
+    "imageUrl": "/src/assets/images/service_profile_review_1796570317581.jpg",
+    "displayPriceLabel": "350 ₽",
+    "priceNote": "",
+    "executionTime": "1–3 дня",
+    "tributeUrl": "",
+    "active": false,
+    "resultFormat": "Видеокружок"
+  }
 ];

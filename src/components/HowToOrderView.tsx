@@ -40,7 +40,7 @@ export function HowToOrderView({ onOpenCatalog }: HowToOrderViewProps) {
           Как оформить заказ
         </h1>
         <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
-          Весь процесс оформления, оплаты и передачи деталей заказа происходит на стороне Tribute.
+          Весь процесс оформления, оплаты и передачи деталей заказа происходит на стороне Tribute. Указанные сроки ориентировочные: из-за модерации Tribute возможны задержки.
         </p>
       </div>
 
